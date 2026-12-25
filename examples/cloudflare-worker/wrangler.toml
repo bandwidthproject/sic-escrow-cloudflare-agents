@@ -1,0 +1,28 @@
+name = "sic-escrow-mcp-agent"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[durable_objects]
+bindings = [
+  { name = "MCP_OBJECT", class_name = "SicAgent" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SicAgent"]
+
+[vars]
+SIC_RPC_URL = "https://mainnet.base.org"
+SIC_ESCROW_ADDRESS = "0x6a156bb17046cb941b79ac7691b242163f98a472"
+SIC_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+# SIC_MAINNET=true lets sic-escrow-mcp connect to Base mainnet (8453) for read-only queries.
+# Writes remain disabled in dry-run mode until SIC_ALLOW_WRITES="true" and a confirmation callback are set.
+SIC_MAINNET = "true"
+SIC_ALLOW_WRITES = "false"
+SIC_MAX_TASK_USDC = "5"
+SIC_REQUIRE_CONFIRMATION = "true"
+
+# Never put private keys in wrangler.toml!
+# When enabling writes on an isolated agent wallet, store SIC_PRIVATE_KEY via Cloudflare Secrets:
+#   npx wrangler secret put SIC_PRIVATE_KEY
